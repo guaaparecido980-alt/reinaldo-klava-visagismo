@@ -1,0 +1,155 @@
+{
+  "reinaldo": {
+    "larguras": [
+      480,
+      720,
+      900
+    ],
+    "proporcao": [
+      2,
+      3
+    ]
+  },
+  "reinaldo-rosto": {
+    "larguras": [
+      400,
+      558
+    ],
+    "proporcao": [
+      1,
+      1
+    ]
+  },
+  "p1-frente": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "proporcao": [
+      4,
+      5
+    ]
+  },
+  "p1-perfil": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "proporcao": [
+      4,
+      5
+    ]
+  },
+  "p1-nuca": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "proporcao": [
+      4,
+      5
+    ]
+  },
+  "p2-frente": {
+    "larguras": [
+      480,
+      800,
+      1080
+    ],
+    "proporcao": [
+      4,
+      5
+    ]
+  },
+  "p2-perfil": {
+    "larguras": [
+      480,
+      800,
+      1080
+    ],
+    "proporcao": [
+      4,
+      5
+    ]
+  },
+  "p2-nuca": {
+    "larguras": [
+      480,
+      800,
+      1080
+    ],
+    "proporcao": [
+      4,
+      5
+    ]
+  },
+  "p3-frente": {
+    "larguras": [
+      480,
+      800,
+      984
+    ],
+    "proporcao": [
+      4,
+      5
+    ]
+  },
+  "p3-perfil": {
+    "larguras": [
+      480,
+      800,
+      984
+    ],
+    "proporcao": [
+      4,
+      5
+    ]
+  },
+  "p3-nuca": {
+    "larguras": [
+      480,
+      800,
+      984
+    ],
+    "proporcao": [
+      4,
+      5
+    ]
+  },
+  "p4-frente": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "proporcao": [
+      4,
+      5
+    ]
+  },
+  "p4-perfil": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "proporcao": [
+      4,
+      5
+    ]
+  },
+  "p4-nuca": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "proporcao": [
+      4,
+      5
+    ]
+  }
+}
