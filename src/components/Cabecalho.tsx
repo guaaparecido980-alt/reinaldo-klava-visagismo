@@ -54,7 +54,7 @@ export function Cabecalho() {
     <>
       <header
         className={`fixed inset-x-0 top-0 ${aberto ? "z-[70]" : "z-50"} transition-[background-color,box-shadow,color] duration-500 ${
-          aberto ? "bg-transparent text-papel" : rolou ? "bg-papel/88 text-tinta shadow-[0_1px_0_rgb(15_22_38/0.08)] backdrop-blur-md" : "bg-transparent text-tinta"
+          aberto ? "bg-transparent text-papel" : rolou ? "bg-papel/88 text-tinta shadow-[0_1px_0_rgb(15_22_38/0.08)] backdrop-blur-md" : "bg-transparent text-tinta lg:bg-papel/88 lg:shadow-[0_1px_0_rgb(15_22_38/0.08)] lg:backdrop-blur-md"
         }`}
       >
         <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">

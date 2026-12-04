@@ -89,7 +89,7 @@ test("links de agendamento apontam para o WhatsApp do Reinaldo e a agenda da Bar
 });
 
 test("arquivos de SEO e imagens respondem", async ({ request }) => {
-  for (const url of ["/sitemap.xml", "/robots.txt", "/manifest.webmanifest", "/og-image.jpg", "/icon.svg", "/img/reinaldo-900.webp", "/img/p1-frente-800.avif"]) {
+  for (const url of ["/sitemap.xml", "/robots.txt", "/manifest.webmanifest", "/og-image.jpg", "/icon.svg", "/img/reinaldo-900.webp", "/img/p3-frente-800.avif"]) {
     expect((await request.get(url)).status(), url).toBe(200);
   }
 });

@@ -119,20 +119,32 @@ export const formatos = [
   { id: "losango", nome: "Losango", texto: "Maçãs do rosto em destaque, testa e queixo mais estreitos. Volume controlado nas laterais valoriza o desenho." },
 ] as const;
 
-export type Angulo = "frente" | "perfil" | "nuca";
-export const portfolio: { id: string; legenda: string; alt: Record<Angulo, string> }[] = [
+export type Angulo = "frente" | "tres-quartos" | "perfil" | "nuca";
+/** Cada cliente aparece uma vez só e com os ângulos que existem nas fotos. */
+export const portfolio: { id: string; legenda: string; angulos: Angulo[]; alt: Partial<Record<Angulo, string>> }[] = [
   {
-    id: "p1",
-    legenda: "Laterais baixas com transição suave e barba desenhada",
+    id: "p3",
+    legenda: "Comprimento penteado para trás e barba encorpada",
+    angulos: ["frente", "perfil", "nuca"],
     alt: {
-      frente: "Cliente de frente com corte de laterais baixas e barba cheia aparada",
-      perfil: "Perfil do mesmo cliente mostrando a transição das laterais e o contorno da barba",
-      nuca: "Nuca do mesmo cliente com acabamento em degradê",
+      frente: "Cliente de frente com cabelo comprido penteado para trás e barba encorpada",
+      perfil: "Perfil do mesmo cliente com o cabelo penteado para trás e a linha da barba",
+      nuca: "Nuca do mesmo cliente com o comprimento acompanhando o formato da cabeça",
+    },
+  },
+  {
+    id: "p5",
+    legenda: "Penteado para trás com volume e barba desenhada",
+    angulos: ["tres-quartos", "perfil"],
+    alt: {
+      "tres-quartos": "Cliente sorrindo, em três quartos, com cabelo penteado para trás e barba desenhada",
+      perfil: "Perfil do mesmo cliente mostrando o volume do penteado e o contorno da barba",
     },
   },
   {
     id: "p2",
     legenda: "Cachos preservados, volume no topo e laterais controladas",
+    angulos: ["frente", "perfil", "nuca"],
     alt: {
       frente: "Cliente de cabelo cacheado de frente, com volume no topo e barba curta",
       perfil: "Perfil do cliente cacheado mostrando as laterais mais curtas",
@@ -140,21 +152,13 @@ export const portfolio: { id: string; legenda: string; alt: Record<Angulo, strin
     },
   },
   {
-    id: "p3",
-    legenda: "Comprimento penteado para trás e barba encorpada",
+    id: "p6",
+    legenda: "Comprimento médio com movimento, sem degradê marcado",
+    angulos: ["frente", "perfil", "nuca"],
     alt: {
-      frente: "Cliente de frente com cabelo penteado para trás e barba encorpada",
-      perfil: "Perfil do mesmo cliente com o cabelo penteado para trás e a linha da barba",
+      frente: "Cliente de frente com cabelo de comprimento médio penteado para trás",
+      perfil: "Perfil do mesmo cliente mostrando o movimento do cabelo",
       nuca: "Nuca do mesmo cliente com o comprimento acompanhando o formato da cabeça",
-    },
-  },
-  {
-    id: "p4",
-    legenda: "Topo com textura e linha de barba definida",
-    alt: {
-      frente: "Cliente de frente com topo texturizado e barba com linha definida",
-      perfil: "Perfil do mesmo cliente mostrando a textura do topo",
-      nuca: "Nuca do mesmo cliente com acabamento natural",
     },
   },
 ];

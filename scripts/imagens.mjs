@@ -26,9 +26,6 @@ const fotos = [
   { id: "reinaldo-rosto", src: `${CLUBE}/reinaldo.jpg`, prop: [1, 1], foco: 0.27, x: 0.49, escala: 0.62, larguras: [400, 640] },
 
   // Portfólio em três ângulos (frente, perfil, nuca)
-  { id: "p1-frente", src: `${ORIGEM}/IMG_20260213_102403.jpg.jpeg`, prop: [4, 5], foco: 0.36, larguras: [480, 800, 1200] },
-  { id: "p1-perfil", src: `${ORIGEM}/IMG_20260213_102251.jpg.jpeg`, prop: [4, 5], foco: 0.36, larguras: [480, 800, 1200] },
-  { id: "p1-nuca", src: `${ORIGEM}/IMG_20260213_102307.jpg.jpeg`, prop: [4, 5], foco: 0.4, larguras: [480, 800, 1200] },
 
   { id: "p2-frente", src: `${ORIGEM}/1000278229.jpg.jpeg`, prop: [4, 5], foco: 0.44, escala: 0.9, larguras: [480, 800, 1200] },
   { id: "p2-perfil", src: `${ORIGEM}/1000278226.jpg.jpeg`, prop: [4, 5], foco: 0.44, escala: 0.9, larguras: [480, 800, 1200] },
@@ -38,11 +35,13 @@ const fotos = [
   { id: "p3-perfil", src: `${ORIGEM}/1000201805.jpg.jpeg`, prop: [4, 5], foco: 0.44, escala: 0.82, larguras: [480, 800, 1200] },
   { id: "p3-nuca", src: `${ORIGEM}/1000201808.jpg.jpeg`, prop: [4, 5], foco: 0.44, escala: 0.82, larguras: [480, 800, 1200] },
 
-  { id: "p4-frente", src: `${ORIGEM}/IMG_20251218_113116.jpg.jpeg`, prop: [4, 5], foco: 0.42, escala: 0.8, larguras: [480, 800, 1200] },
-  { id: "p4-perfil", src: `${ORIGEM}/IMG_20251218_113109.jpg.jpeg`, prop: [4, 5], foco: 0.42, escala: 0.8, larguras: [480, 800, 1200] },
-  { id: "p4-nuca", src: `${ORIGEM}/IMG_20251218_113059.jpg.jpeg`, prop: [4, 5], foco: 0.42, escala: 0.8, larguras: [480, 800, 1200] },
-];
+  { id: "p5-tres-quartos", src: `${ORIGEM}/1000184935.jpg.jpeg`, prop: [4, 5], foco: 0.46, escala: 0.92, larguras: [480, 800, 1200] },
+  { id: "p5-perfil", src: `${ORIGEM}/1000184938.jpg.jpeg`, prop: [4, 5], foco: 0.46, escala: 0.92, larguras: [480, 800, 1200] },
 
+  { id: "p6-frente", src: `${ORIGEM}/1000121751.jpg.jpeg`, prop: [4, 5], foco: 0.5, larguras: [480, 800, 1200] },
+  { id: "p6-perfil", src: `${ORIGEM}/1000121730.jpg.jpeg`, prop: [4, 5], foco: 0.5, larguras: [480, 800, 1200] },
+  { id: "p6-nuca", src: `${ORIGEM}/1000121733.jpg.jpeg`, prop: [4, 5], foco: 0.5, larguras: [480, 800, 1200] },
+];
 async function recortar(f) {
   const base = sharp(f.src).rotate();
   const { width: W, height: H } = await base.metadata().then(async (m) => {

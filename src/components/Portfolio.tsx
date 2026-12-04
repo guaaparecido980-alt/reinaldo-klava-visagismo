@@ -5,13 +5,13 @@ import { Foto } from "@/components/Foto";
 import { gsap, ScrollTrigger, useGSAP, movimentoReduzido } from "@/lib/gsap";
 import { portfolio, type Angulo } from "@/content/site";
 
-const ANGULOS: Angulo[] = ["frente", "perfil", "nuca"];
-const NOME: Record<Angulo, string> = { frente: "Frente", perfil: "Perfil", nuca: "Nuca" };
+const NOME: Record<Angulo, string> = { frente: "Frente", "tres-quartos": "Três quartos", perfil: "Perfil", nuca: "Nuca" };
 
 function Ficha({ item, indice }: { item: (typeof portfolio)[number]; indice: number }) {
   const raiz = useRef<HTMLElement>(null);
   // ângulo atual e o anterior (que fica por baixo enquanto a cortina passa)
-  const [vista, setVista] = useState<{ ang: Angulo; anterior: Angulo | null }>({ ang: "frente", anterior: null });
+  const ANGULOS = item.angulos;
+  const [vista, setVista] = useState<{ ang: Angulo; anterior: Angulo | null }>({ ang: ANGULOS[0], anterior: null });
   const { ang, anterior } = vista;
   const mexeu = useRef(false);
   const toque = useRef<number | null>(null);
@@ -36,7 +36,7 @@ function Ficha({ item, indice }: { item: (typeof portfolio)[number]; indice: num
         start: "top 60%",
         once: true,
         onEnter: () => {
-          ANGULOS.slice(1).concat("frente").forEach((a, i) => {
+          ANGULOS.slice(1).concat(ANGULOS[0]).forEach((a, i) => {
             gsap.delayedCall(1.3 + i * 1.6, () => { if (!mexeu.current) trocar(a); });
           });
         },
@@ -48,7 +48,7 @@ function Ficha({ item, indice }: { item: (typeof portfolio)[number]; indice: num
   );
 
   const escolher = (a: Angulo) => { mexeu.current = true; trocar(a); };
-  const passo = (d: number) => escolher(ANGULOS[(ANGULOS.indexOf(ang) + d + 3) % 3]);
+  const passo = (d: number) => escolher(ANGULOS[(ANGULOS.indexOf(ang) + d + ANGULOS.length) % ANGULOS.length]);
 
   return (
     <article ref={raiz} className={`relative ${indice % 2 === 1 ? "md:mt-40" : ""}`} aria-label={`Trabalho ${indice + 1}: ${item.legenda}`}>
@@ -64,7 +64,7 @@ function Ficha({ item, indice }: { item: (typeof portfolio)[number]; indice: num
       >
         {ANGULOS.map((a) => (
           <div key={a} data-ang={a} className={`absolute inset-0 ${a === ang ? "z-10" : a === anterior ? "z-[5]" : "z-0"}`} aria-hidden={a !== ang}>
-            <Foto id={`${item.id}-${a}` as "p1-frente"} alt={item.alt[a]} sizes="(min-width: 768px) 45vw, 92vw" className="h-full w-full object-cover" />
+            <Foto id={`${item.id}-${a}` as "p3-frente"} alt={item.alt[a] ?? ""} sizes="(min-width: 768px) 45vw, 92vw" className="h-full w-full object-cover" />
           </div>
         ))}
         <span className="scan pointer-events-none invisible absolute top-0 bottom-0 z-20 w-px bg-cobalto shadow-[0_0_0_1px_rgb(45_70_214/0.25),0_0_24px_rgb(45_70_214/0.6)]" aria-hidden="true" />
@@ -98,7 +98,7 @@ export function Portfolio() {
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <h2 id="titulo-portfolio" className="titulo max-w-[12ch] lg:col-span-6">Três ângulos de cada trabalho</h2>
           <p className="max-w-[46ch] text-grafite lg:col-span-5 lg:col-start-8">
-            O visagismo considera o rosto inteiro, não só a vista de frente. Por isso cada trabalho aparece de frente, de perfil e pela nuca.
+            O visagismo considera o rosto inteiro, não só a vista de frente. Por isso cada trabalho aparece em mais de um ângulo: frente, perfil e nuca.
             Toque nos ângulos ou deslize a foto.
           </p>
         </div>
