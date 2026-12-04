@@ -9,7 +9,7 @@ export function BarbeariaClube() {
         <div className="lg:col-span-6">
           <h2 id="titulo-onde" className="titulo max-w-[13ch]">Atendimento na {clube.nome}</h2>
           <p className="mt-6 max-w-[46ch] text-grafite lg:text-lg">
-            O Reinaldo atende na {clube.nome}, no Mercês. O agendamento pode ser feito pelo WhatsApp da barbearia ou pela agenda on-line.
+            O Reinaldo atende na {clube.nome}, no Mercês. O agendamento pode ser feito pelo WhatsApp do Reinaldo ou pela agenda on-line da barbearia.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a href={linkWhats()} target="_blank" rel="noopener noreferrer" data-evento="whatsapp_click" data-local="onde" className="btn btn-tinta">Agendar pelo WhatsApp</a>

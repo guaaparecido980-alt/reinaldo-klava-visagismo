@@ -8,6 +8,8 @@
  * - Endereço, telefone, horário, Instagram e agenda on-line: dados estruturados do
  *   mesmo site da Barbearia Clube.
  *
+ * - WhatsApp pessoal (41) 99511-8958 e autorização de uso das fotos: confirmados pelo responsável (04/12/2026).
+ *
  * Campos `null` ainda não foram confirmados: o componente correspondente não aparece.
  */
 
@@ -20,8 +22,8 @@ export const pessoa = {
   anosVisagismo: 10,
   /** PENDENTE: Instagram pessoal do Reinaldo (ex.: "https://www.instagram.com/usuario"). */
   instagram: null as string | null,
-  /** PENDENTE: WhatsApp pessoal, só dígitos com DDI (ex.: "5541999999999"). Enquanto null, usa o da Barbearia Clube. */
-  whatsapp: null as string | null,
+  /** WhatsApp pessoal, só dígitos com DDI. Confirmado pelo responsável pelo projeto em 04/12/2026. */
+  whatsapp: "5541995118958" as string | null,
 };
 
 export const clube = {

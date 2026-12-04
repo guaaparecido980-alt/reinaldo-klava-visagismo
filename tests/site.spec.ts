@@ -80,11 +80,11 @@ test("portfólio troca o ângulo da foto", async ({ page }) => {
   await expect(ficha.getByRole("button", { name: "Perfil" })).toHaveAttribute("aria-pressed", "true");
 });
 
-test("links de agendamento apontam para WhatsApp e agenda reais da Barbearia Clube", async ({ page }) => {
+test("links de agendamento apontam para o WhatsApp do Reinaldo e a agenda da Barbearia Clube", async ({ page }) => {
   await page.goto("/");
   const whats = await page.locator('a[href^="https://wa.me/"]').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
   expect(whats.length).toBeGreaterThan(3);
-  for (const h of whats) expect(h).toMatch(/^https:\/\/wa\.me\/554130149413\?text=/);
+  for (const h of whats) expect(h).toMatch(/^https:\/\/wa\.me\/5541995118958\?text=/);
   await expect(page.locator('a[href="https://barberosagenda.com.br/barbeariaclube"]').first()).toBeAttached();
 });
 
