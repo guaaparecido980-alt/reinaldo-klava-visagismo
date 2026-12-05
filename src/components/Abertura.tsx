@@ -14,7 +14,7 @@ import { linkWhats, pessoa } from "@/content/site";
  * Celular: a foto quase em tela cheia, com o nome claro sobre a parte de baixo.
  *
  * Entrada: a foto abre por uma fenda vertical a partir do centro, com zoom lento.
- * Ao rolar: parallax em camadas e a cena se fecha pelas bordas.
+ * Ao rolar: parallax em camadas.
  */
 
 function Nome({ claro }: { claro?: boolean }) {
@@ -48,10 +48,10 @@ export function Abertura() {
         .from(nome.chars, { yPercent: 118, duration: 1.2, stagger: 0.028 }, 0.55)
         .from(q(".sub"), { autoAlpha: 0, y: 16, duration: 1, stagger: 0.1 }, 1.1);
 
-      // Rolagem: camadas em velocidades diferentes e a cena se fecha pelas bordas
+      // Rolagem: camadas em velocidades diferentes
       const st = { trigger: raiz.current, start: "top top", end: "bottom top", scrub: true } as const;
-      gsap.to(q(".palco img"), { yPercent: 9, scale: 1.08, ease: "none", scrollTrigger: st });
-      gsap.to(q(".palco"), { clipPath: "inset(6% 4% 10% 4%)", ease: "none", scrollTrigger: { ...st, start: "15% top" } });
+      // parallax num invólucro separado (não disputa propriedades com a entrada) e com sobra acima/abaixo: nunca aparece fundo
+      gsap.to(q(".parallax"), { yPercent: 6, ease: "none", scrollTrigger: st });
       gsap.to(q(".camada-nome"), { yPercent: -28, ease: "none", scrollTrigger: st });
       return () => nome.revert();
     },
@@ -63,6 +63,7 @@ export function Abertura() {
       <div className="relative lg:grid lg:min-h-[100svh] lg:grid-cols-2">
         {/* Retrato */}
         <div className="palco relative h-[82svh] min-h-[30rem] overflow-hidden bg-tinta lg:order-2 lg:h-auto lg:min-h-[100svh]" data-revela>
+          <div className="parallax absolute inset-x-0 -top-[8%] -bottom-[8%]">
           <Foto
             id="reinaldo"
             prioridade
@@ -70,6 +71,7 @@ export function Abertura() {
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="absolute inset-0 h-full w-full object-cover object-[50%_22%] lg:object-[50%_30%]"
           />
+          </div>
           {/* véu para o texto claro no celular */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-tinta/90 via-tinta/45 to-transparent lg:hidden" aria-hidden="true" />
           {/* sombra suave na borda esquerda (desktop): o nome claro continua legível sobre a foto */}
